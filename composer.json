@@ -17,6 +17,7 @@
         }
     ],
     "scripts": {
+        "dependency-analyser": "./vendor/bin/composer-dependency-analyser",
         "lint:check": "./vendor/bin/php-cs-fixer check",
         "lint:fix": "./vendor/bin/php-cs-fixer fix",
         "phpstan": "./vendor/bin/phpstan",
@@ -24,6 +25,7 @@
         "rector:fix": "./vendor/bin/rector process"
     },
     "require": {
+        "ext-filter": "*",
         "php": ">=7.4",
         "yiisoft/yii2": "^2.0.53"
     },
@@ -42,7 +44,8 @@
         "ergebnis/phpstan-rules": "^2.19",
         "kubawerlos/php-cs-fixer-custom-fixers": "^3.37",
         "mspirkov/yii2-phpstan": "^0.21",
-        "mspirkov/yii2-rector": "^0.2"
+        "mspirkov/yii2-rector": "^0.2",
+        "shipmonk/composer-dependency-analyser": "^1.8"
     },
     "repositories": [
         {
