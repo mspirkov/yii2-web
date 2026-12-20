@@ -264,6 +264,9 @@ A trait for easier handling of **GET** and **POST** parameters.
 > [!IMPORTANT]
 >
 > All parameter retrieval methods also allow you to mark parameters as required using the `$required` parameter.
+>
+> The `*Int`, `*Float` and `*Bool` methods treat an empty string as a missing parameter: they return the default
+> value, or throw an exception if the parameter is required.
 
 It contains the following methods:
 
