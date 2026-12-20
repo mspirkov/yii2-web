@@ -20,7 +20,7 @@ final class RequestTest extends AbstractTestCase
     }
 
     /**
-     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetGetIntData
+     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetIntData
      *
      * @param mixed $paramValue
      */
@@ -73,7 +73,7 @@ final class RequestTest extends AbstractTestCase
     }
 
     /**
-     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetPostIntWithInvalidParamExceptionData
+     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetIntWithInvalidParamExceptionData
      *
      * @param mixed $paramValue
      */
@@ -84,14 +84,19 @@ final class RequestTest extends AbstractTestCase
         $this->request->getPostInt(RequestDataProvider::TEST_PARAM_NAME);
     }
 
-    public function testGetPostIntWithMissingParamException(): void
+    /**
+     * @testWith [""]
+     *           [null]
+     */
+    public function testGetPostIntWithMissingParamException(?string $paramValue): void
     {
+        $this->setBodyParams($paramValue);
         $this->expectMissingParamException();
         $this->request->getPostInt(RequestDataProvider::TEST_PARAM_NAME, null, true);
     }
 
     /**
-     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetGetFloatData
+     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetFloatData
      *
      * @param mixed $paramValue
      */
@@ -144,7 +149,7 @@ final class RequestTest extends AbstractTestCase
     }
 
     /**
-     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetPostFloatWithInvalidParamExceptionData
+     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetFloatWithInvalidParamExceptionData
      *
      * @param mixed $paramValue
      */
@@ -155,14 +160,19 @@ final class RequestTest extends AbstractTestCase
         $this->request->getPostFloat(RequestDataProvider::TEST_PARAM_NAME);
     }
 
-    public function testGetPostFloatWithMissingParamException(): void
+    /**
+     * @testWith [""]
+     *           [null]
+     */
+    public function testGetPostFloatWithMissingParamException(?string $paramValue): void
     {
+        $this->setBodyParams($paramValue);
         $this->expectMissingParamException();
         $this->request->getPostFloat(RequestDataProvider::TEST_PARAM_NAME, null, true);
     }
 
     /**
-     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetGetBoolData
+     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetBoolData
      *
      * @param mixed $paramValue
      */
@@ -200,7 +210,7 @@ final class RequestTest extends AbstractTestCase
     }
 
     /**
-     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetPostBoolData
+     * @dataProvider MSpirkov\Yii2\Web\Tests\Request\RequestDataProvider::provideGetBoolData
      *
      * @param mixed $paramValue
      */
@@ -226,8 +236,13 @@ final class RequestTest extends AbstractTestCase
         $this->request->getPostBool(RequestDataProvider::TEST_PARAM_NAME);
     }
 
-    public function testGetPostBoolWithMissingParamException(): void
+    /**
+     * @testWith [""]
+     *           [null]
+     */
+    public function testGetPostBoolWithMissingParamException(?string $paramValue): void
     {
+        $this->setBodyParams($paramValue);
         $this->expectMissingParamException();
         $this->request->getPostBool(RequestDataProvider::TEST_PARAM_NAME, null, true);
     }
