@@ -20,7 +20,7 @@ abstract class AbstractHtmlTest extends AbstractTestCase
     /**
      * @dataProvider provideSingleButtonFormData
      *
-     * @param array<string, string|null> $data
+     * @param array<string, string|int|null> $data
      * @param array<string, mixed> $buttonOptions
      * @param array<string, mixed> $formOptions
      */
@@ -48,7 +48,7 @@ abstract class AbstractHtmlTest extends AbstractTestCase
     /**
      * @return list<array{
      *     string,
-     *     array<string, string|null>,
+     *     array<string, string|int|null>,
      *     string,
      *     array<string, mixed>,
      *     string,
@@ -124,6 +124,22 @@ abstract class AbstractHtmlTest extends AbstractTestCase
                         <input type="hidden" name="test" value="123">
                         <input type="hidden" name="testTest" value="456">
                         <button type="submit" id="btn-id" class="btn btn-danger">RUN</button>
+                    </form>
+                    HTML,
+            ],
+            [
+                self::TEST_ACTION,
+                ['id' => 123, 'name' => 'test', 'empty' => null],
+                'Go',
+                [],
+                'post',
+                [],
+                <<<HTML
+                    <form action="https://test.com" method="post">
+                        <input type="hidden" name="id" value="123">
+                        <input type="hidden" name="name" value="test">
+                        <input type="hidden" name="empty">
+                        <button type="submit">Go</button>
                     </form>
                     HTML,
             ],
