@@ -32,6 +32,9 @@ interface CookieManagerInterface
      * Note that if a cookie is marked for deletion from browser or its value is an empty
      * string, this method will return `false`.
      *
+     * Cookies in `$_COOKIE` are not validated even if `yii\web\Request::$enableCookieValidation`
+     * is enabled: a cookie that was modified by the client is still reported as existing.
+     *
      * @param string $name The name of the cookie to check.
      * @param bool $inRequest Determines whether to look for the cookie in the Request
      * object or directly in `$_COOKIE`.
@@ -45,6 +48,11 @@ interface CookieManagerInterface
      *
      * The cookie can be retrieved from the Request object (normal behavior) or directly
      * from the `$_COOKIE` superglobal array.
+     *
+     * Cookies in `$_COOKIE` are not validated even if `yii\web\Request::$enableCookieValidation`
+     * is enabled, so their values may have been modified by the client. Also, with validation
+     * enabled, cookies added with {@see CookieManagerInterface::add()} are stored in the browser
+     * in a hashed and serialized form, and this form is what will be returned.
      *
      * @param string $name The name of the cookie to retrieve.
      * @param bool $fromRequest Determines whether to retrieve the cookie from the Request
@@ -77,7 +85,13 @@ interface CookieManagerInterface
     public function remove($cookie, bool $removeFromBrowser = true): void;
 
     /**
-     * Removes all cookies.
+     * Removes all cookies from the response.
+     *
+     * Note that this only clears the cookie collection of the response: cookies added with
+     * {@see CookieManagerInterface::add()} will not be sent, and deletions requested with
+     * {@see CookieManagerInterface::remove()} will be discarded. Cookies that are already stored
+     * in the browser are not deleted: to delete a cookie from the browser, use
+     * {@see CookieManagerInterface::remove()}.
      */
     public function removeAll(): void;
 }

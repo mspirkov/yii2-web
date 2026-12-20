@@ -30,7 +30,7 @@ php composer.phar require mspirkov/yii2-web
 or add
 
 ```json
-"mspirkov/yii2-web": "^0.4"
+"mspirkov/yii2-web": "^1.0"
 ```
 
 to the `require` section of your `composer.json` file.
@@ -57,7 +57,13 @@ It contains the following methods:
 - `get` - returns the cookie with the specified name.
 - `add` - adds a cookie to the response.
 - `remove` - removes a cookie.
-- `removeAll` - removes all cookies.
+- `removeAll` - removes all cookies from the response. Cookies that are already stored in the browser are not deleted.
+
+> [!WARNING]
+>
+> `has` and `get` can also read cookies directly from `$_COOKIE` (if `$inRequest` / `$fromRequest` is `false`).
+> Such cookies are not validated even if `enableCookieValidation` of the `request` component is enabled, so their values
+> may have been modified by the client.
 
 #### Usage example
 
@@ -68,7 +74,8 @@ Add the definition to the `container` configuration in the `definitions` section
 ```php
 use MSpirkov\Yii2\Web\CookieManagerInterface;
 use MSpirkov\Yii2\Web\CookieManager;
-use MSpirkov\Yii2\Web\Request;
+use yii\di\Instance;
+use yii\web\Request;
 use yii\web\Response;
 
 return [
@@ -110,7 +117,7 @@ final readonly class ExampleService
 
 This package contains 4 helpers:
 
-1. `MSpirkov\Yii2\Web\Html` - a helper that extends `yii\web\Html`
+1. `MSpirkov\Yii2\Web\Html` - a helper that extends `yii\helpers\Html`
 2. `MSpirkov\Yii2\Web\Bootstrap3\Html` - a helper that extends `yii\bootstrap\Html`
 3. `MSpirkov\Yii2\Web\Bootstrap4\Html` - a helper that extends `yii\bootstrap4\Html`
 4. `MSpirkov\Yii2\Web\Bootstrap5\Html` - a helper that extends `yii\bootstrap5\Html`
@@ -152,7 +159,7 @@ final class Html extends \yii\bootstrap5\Html
 
 #### Method `singleButtonForm`
 
-Сreates a form as a single button with hidden inputs. This can be useful when you need to perform an action
+Creates a form as a single button with hidden inputs. This can be useful when you need to perform an action
 when you click a button, such as deleting an item. This allows you to easily perform a request without
 manually creating a form, hidden inputs, etc.
 
@@ -218,6 +225,7 @@ I also recommend that you create your own basic controller and specify `Request`
 
 ```php
 use MSpirkov\Yii2\Web\Request;
+use yii\di\Instance;
 use yii\web\Controller as BaseController;
 
 /**
@@ -277,6 +285,11 @@ It contains the following methods:
 - `getPostBool` - gets the value of the **POST** parameter by its name and tries to convert it to a boolean.
 - `getPostString` - gets the value of the **POST** parameter by its name and tries to convert it to a string.
 - `getPostArray` - gets the value of the **POST** parameter by its name and checks that the value is an array.
+
+> [!NOTE]
+>
+> `getGetArray` converts a scalar value to an array with a single element (for example, `?ids=5` gives `['5']`),
+> while `getPostArray` throws an exception if the value is not an array.
 
 #### Usage example
 

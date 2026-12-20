@@ -11,7 +11,7 @@ use yii\helpers\Html;
  *
  * It contains the following methods:
  *
- * - {@see HtmlTrait::singleButtonForm()} - сreates a form as a single button with hidden inputs.
+ * - {@see HtmlTrait::singleButtonForm()} - creates a form as a single button with hidden inputs.
  *
  * @author Maksim Spirkov <spirkov.2001@mail.ru>
  *
@@ -20,7 +20,7 @@ use yii\helpers\Html;
 trait HtmlTrait
 {
     /**
-     * Сreates a form as a single button with hidden inputs.
+     * Creates a form as a single button with hidden inputs.
      *
      * This can be useful when you need to perform an action when you click a button, such as
      * deleting an item. This allows you to easily perform a request without manually creating

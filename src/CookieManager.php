@@ -21,7 +21,7 @@ use yii\web\Request;
  * - {@see CookieManagerInterface::get()} - returns the cookie with the specified name.
  * - {@see CookieManagerInterface::add()} - adds a cookie to the response.
  * - {@see CookieManagerInterface::remove()} - removes a cookie.
- * - {@see CookieManagerInterface::removeAll()} - removes all cookies.
+ * - {@see CookieManagerInterface::removeAll()} - removes all cookies from the response.
  *
  * @author Maksim Spirkov <spirkov.2001@mail.ru>
  *
