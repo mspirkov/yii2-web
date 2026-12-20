@@ -11,7 +11,7 @@ use yii\helpers\Html as BaseHtml;
  *
  * It contains the following methods:
  *
- * - {@see HtmlTrait::singleButtonForm()} - сreates a form as a single button with hidden inputs.
+ * - {@see HtmlTrait::singleButtonForm()} - creates a form as a single button with hidden inputs.
  *
  * @author Maksim Spirkov <spirkov.2001@mail.ru>
  */

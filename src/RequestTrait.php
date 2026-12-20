@@ -53,7 +53,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist or is an empty string.
      *
-     * @return ($required is true ? int : int|T) Сonverted value or default value.
+     * @return ($required is true ? int : int|T) Converted value or default value.
      */
     public function getGetInt(string $name, ?int $defaultValue = null, bool $required = false): ?int
     {
@@ -84,7 +84,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist or is an empty string.
      *
-     * @return ($required is true ? float : float|T) Сonverted value or default value.
+     * @return ($required is true ? float : float|T) Converted value or default value.
      */
     public function getGetFloat(string $name, ?float $defaultValue = null, bool $required = false): ?float
     {
@@ -114,7 +114,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist or is an empty string.
      *
-     * @return ($required is true ? bool : bool|T) Сonverted value or default value.
+     * @return ($required is true ? bool : bool|T) Converted value or default value.
      */
     public function getGetBool(string $name, ?bool $defaultValue = null, bool $required = false): ?bool
     {
@@ -143,7 +143,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist.
      *
-     * @return ($required is true ? string : string|T) Сonverted value or default value.
+     * @return ($required is true ? string : string|T) Converted value or default value.
      */
     public function getGetString(string $name, ?string $defaultValue = null, bool $required = false): ?string
     {
@@ -166,6 +166,9 @@ trait RequestTrait
     /**
      * Gets the value of the GET parameter by its name and tries to convert it to an array.
      *
+     * A scalar value is converted to an array with a single element: for example, `?ids=5` gives
+     * `['5']`, and `?ids=` gives `['']`.
+     *
      * @template T of array<array-key, mixed>|null
      *
      * @param string $name The parameter name.
@@ -175,7 +178,7 @@ trait RequestTrait
      *
      * @throws BadRequestHttpException If the parameter is required and does not exist.
      *
-     * @return ($required is true ? array<array-key, mixed> : array<array-key, mixed>|T) Сonverted value
+     * @return ($required is true ? array<array-key, mixed> : array<array-key, mixed>|T) Converted value
      * or default value.
      */
     public function getGetArray(string $name, ?array $defaultValue = null, bool $required = false): ?array
@@ -206,7 +209,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist or is an empty string.
      *
-     * @return ($required is true ? int : int|T) Сonverted value or default value.
+     * @return ($required is true ? int : int|T) Converted value or default value.
      */
     public function getPostInt(string $name, ?int $defaultValue = null, bool $required = false): ?int
     {
@@ -237,7 +240,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist or is an empty string.
      *
-     * @return ($required is true ? float : float|T) Сonverted value or default value.
+     * @return ($required is true ? float : float|T) Converted value or default value.
      */
     public function getPostFloat(string $name, ?float $defaultValue = null, bool $required = false): ?float
     {
@@ -267,7 +270,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist or is an empty string.
      *
-     * @return ($required is true ? bool : bool|T) Сonverted value or default value.
+     * @return ($required is true ? bool : bool|T) Converted value or default value.
      */
     public function getPostBool(string $name, ?bool $defaultValue = null, bool $required = false): ?bool
     {
@@ -296,7 +299,7 @@ trait RequestTrait
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
      * is required and does not exist.
      *
-     * @return ($required is true ? string : string|T) Сonverted value or default value.
+     * @return ($required is true ? string : string|T) Converted value or default value.
      */
     public function getPostString(string $name, ?string $defaultValue = null, bool $required = false): ?string
     {
@@ -319,6 +322,9 @@ trait RequestTrait
     /**
      * Gets the value of the POST parameter by its name and checks that the value is an array.
      *
+     * Unlike {@see RequestTrait::getGetArray()}, a scalar value is not converted to an array: an
+     * exception is thrown instead.
+     *
      * @template T of array<array-key, mixed>|null
      *
      * @param string $name The parameter name.
@@ -326,9 +332,10 @@ trait RequestTrait
      * @param bool $required Whether the argument is required. If `true` and the parameter does
      * not exist, an exception will be thrown.
      *
-     * @throws BadRequestHttpException If the parameter is required and does not exist.
+     * @throws BadRequestHttpException If the value is not an array. Also, if the parameter is
+     * required and does not exist.
      *
-     * @return ($required is true ? array<array-key, mixed> : array<array-key, mixed>|T) Сonverted value
+     * @return ($required is true ? array<array-key, mixed> : array<array-key, mixed>|T) Parameter value
      * or default value.
      */
     public function getPostArray(string $name, ?array $defaultValue = null, bool $required = false): ?array
@@ -357,10 +364,10 @@ trait RequestTrait
      *
      * @throws BadRequestHttpException If the value cannot be converted.
      *
-     * @return ($filter is FILTER_VALIDATE_INT ? int : ($filter is FILTER_VALIDATE_FLOAT ? float : bool)) Сonverted
-     * value or default value.
+     * @return ($filter is FILTER_VALIDATE_INT ? int : ($filter is FILTER_VALIDATE_FLOAT ? float : bool)) Converted
+     * value.
      *
-     * @link https://www.php.net/manual/ru/function.filter-var.php
+     * @link https://www.php.net/manual/en/function.filter-var.php
      */
     private function filterScalarValue(string $name, $value, int $filter)
     {
