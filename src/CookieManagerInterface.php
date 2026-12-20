@@ -18,7 +18,7 @@ use yii\web\Cookie;
  *     domain?: string,
  *     secure?: bool,
  *     httpOnly?: bool,
- *     sameSite?: string,
+ *     sameSite?: Cookie::SAME_SITE_*|null,
  * }
  */
 interface CookieManagerInterface

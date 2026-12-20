@@ -201,19 +201,20 @@ trait RequestTrait
      * @template T of int|null
      *
      * @param string $name The parameter name.
-     * @param T $defaultValue The default parameter value if the parameter does not exist.
+     * @param T $defaultValue The default value of a parameter if the parameter does not
+     * exist or is an empty string.
      * @param bool $required Whether the argument is required. If `true` and the parameter does
-     * not exist, an exception will be thrown.
+     * not exist or is an empty string, an exception will be thrown.
      *
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
-     * is required and does not exist.
+     * is required and does not exist or is an empty string.
      *
      * @return ($required is true ? int : int|T) Converted value or default value.
      */
     public function getPostInt(string $name, ?int $defaultValue = null, bool $required = false): ?int
     {
         $value = $this->post($name);
-        if ($value === null) {
+        if ($value === null || $value === '') {
             if ($required) {
                 $this->throwMissingParamException($name);
             }
@@ -231,19 +232,20 @@ trait RequestTrait
      * @template T of float|null
      *
      * @param string $name The parameter name.
-     * @param T $defaultValue The default parameter value if the parameter does not exist.
+     * @param T $defaultValue The default value of a parameter if the parameter does not
+     * exist or is an empty string.
      * @param bool $required Whether the argument is required. If `true` and the parameter does
-     * not exist, an exception will be thrown.
+     * not exist or is an empty string, an exception will be thrown.
      *
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
-     * is required and does not exist.
+     * is required and does not exist or is an empty string.
      *
      * @return ($required is true ? float : float|T) Converted value or default value.
      */
     public function getPostFloat(string $name, ?float $defaultValue = null, bool $required = false): ?float
     {
         $value = $this->post($name);
-        if ($value === null) {
+        if ($value === null || $value === '') {
             if ($required) {
                 $this->throwMissingParamException($name);
             }
@@ -260,19 +262,20 @@ trait RequestTrait
      * @template T of bool|null
      *
      * @param string $name The parameter name.
-     * @param T $defaultValue The default parameter value if the parameter does not exist.
+     * @param T $defaultValue The default value of a parameter if the parameter does not
+     * exist or is an empty string.
      * @param bool $required Whether the argument is required. If `true` and the parameter does
-     * not exist, an exception will be thrown.
+     * not exist or is an empty string, an exception will be thrown.
      *
      * @throws BadRequestHttpException If the value cannot be converted. Also, if the parameter
-     * is required and does not exist.
+     * is required and does not exist or is an empty string.
      *
      * @return ($required is true ? bool : bool|T) Converted value or default value.
      */
     public function getPostBool(string $name, ?bool $defaultValue = null, bool $required = false): ?bool
     {
         $value = $this->post($name);
-        if ($value === null) {
+        if ($value === null || $value === '') {
             if ($required) {
                 $this->throwMissingParamException($name);
             }

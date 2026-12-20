@@ -28,7 +28,7 @@ trait HtmlTrait
      *
      * @param string|array<array-key, mixed> $action The form action URL. For more information
      * see {@see Html::beginForm()}.
-     * @param array<string, string|null> $data Data in terms of name-value pairs. These data are sent
+     * @param array<string, string|int|null> $data Data in terms of name-value pairs. These data are sent
      * to the specified `$action` when the button is clicked.
      * @param string $buttonContent The content enclosed within the button tag. For more information
      * see {@see Html::submitButton()}.
@@ -50,7 +50,7 @@ trait HtmlTrait
         $content = static::beginForm($action, $formMethod, $formOptions);
 
         foreach ($data as $key => $value) {
-            $content .= static::hiddenInput($key, $value);
+            $content .= static::hiddenInput($key, is_int($value) ? (string) $value : $value);
         }
 
         $content .= static::submitButton($buttonContent, $buttonOptions);
