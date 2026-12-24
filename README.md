@@ -1,9 +1,6 @@
-<p align="center">
-    <a href="https://github.com/yiisoft" target="_blank">
-        <img alt="Yii Framework" src="https://avatars0.githubusercontent.com/u/993323" height="100px">
-    </a>
-    <h1 align="center">Yii2 Web Extension</h1>
-</p>
+<img alt="Yii2 Web Extension" src="https://github.com/user-attachments/assets/8e891b6d-14c7-4da8-af60-ca4e0fc495f6" />
+
+# Yii2 Web Extension
 
 [Yii2](https://github.com/yiisoft/yii2) extension for web applications: typed **GET** and **POST** parameters in `Request`, a cookie manager, and `Html` helpers, including ones for Bootstrap 3, 4 and 5.
 
