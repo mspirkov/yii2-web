@@ -1,12 +1,14 @@
 {
     "name": "mspirkov/yii2-web",
-    "description": "Yii2 Web extension.",
+    "description": "Yii2 web extension: typed GET and POST request parameters, cookie manager and Html helpers for Bootstrap 3, 4 and 5",
     "keywords": [
         "yii",
         "yii2",
         "web",
         "cookie",
-        "html"
+        "html",
+        "request",
+        "bootstrap"
     ],
     "type": "library",
     "license": "MIT",
