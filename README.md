@@ -1,4 +1,4 @@
-<img alt="Yii2 Web Extension" src="https://github.com/user-attachments/assets/8e891b6d-14c7-4da8-af60-ca4e0fc495f6" />
+<img alt="Yii2 Web Extension" alt="yii2-web-cover" src="https://github.com/user-attachments/assets/37f8f12f-af9e-4ab6-a878-853f1b562bc3" />
 
 # Yii2 Web Extension
 
